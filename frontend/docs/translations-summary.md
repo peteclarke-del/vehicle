@@ -97,8 +97,7 @@ function MyComponent() {
 
 ### Adding New Translations
 1. Always update `en/translation.json` first (source of truth)
-2. Run `python3 generate_translations.py` to sync all language files
-3. Provide professional translations for non-English languages
+2. Add the same keys to every other language file, with translations or English as a fallback
 
 ### Adding New Languages
 1. Add entry to `manifest.json`:
@@ -109,15 +108,8 @@ function MyComponent() {
      "nativeName": "Native Name"
    }
    ```
-2. Create directory: `frontend/public/locales/xx/`
-3. Run `python3 generate_translations.py`
-
-### Translation File Generation
-The `generate_translations.py` script:
-- Uses `en/translation.json` as the master template
-- Preserves existing translations in other language files
-- Provides English fallbacks for missing translations
-- Maintains consistent structure across all language files
+2. Create directory: `frontend/public/locales/xx/` and copy `en/translation.json` into it
+3. Translate the copied file
 
 ### Current Status
 - Master File: `en/translation.json` (775 lines, fully consolidated)
@@ -128,25 +120,6 @@ The `generate_translations.py` script:
   - Spanish (es): ~60% professionally translated
   - Pirate (pir): ~40% custom translations
   - Other languages: English fallback (professional translation recommended)
-
-## Tools
-
-### generate_translations.py
-Location: `~/Projects/php/vehicle/generate_translations.py`
-
-Purpose: Generates/updates all language translation files based on the English master file
-
-Usage:
-```bash
-cd ~/Projects/php/vehicle
-python3 generate_translations.py
-```
-
-Features:
-- Preserves existing translations
-- Uses English as fallback for new entries
-- Validates JSON structure
-- Maintains consistent formatting
 
 ## Code References Updated (45+ files)
 All components now use the consolidated common section:
