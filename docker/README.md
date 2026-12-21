@@ -6,9 +6,9 @@ This project uses Docker Compose with multi-stage builds and environment-specifi
 
 ## Docker Compose Files
 
-- **docker-compose.yml** - Base configuration (required)
-- **docker-compose.override.yml** - Development overrides (auto-applied)
-- **docker-compose.prod.yml** - Production overrides (manual)
+- docker-compose.yml - Base configuration (required)
+- docker-compose.override.yml - Development overrides (auto-applied)
+- docker-compose.prod.yml - Production overrides (manual)
 
 ## Build Stages
 
@@ -16,9 +16,9 @@ This project uses Docker Compose with multi-stage builds and environment-specifi
 
 The frontend Dockerfile supports three stages:
 
-1. **development** - Hot reload with source maps (default)
-2. **builder** - Compiles optimized production build
-3. **production** - Serves static build via nginx
+1. development - Hot reload with source maps (default)
+2. builder - Compiles optimized production build
+3. production - Serves static build via nginx
 
 ### Backend (PHP-FPM)
 
@@ -69,9 +69,9 @@ docker-compose build php
 
 Three .dockerignore files optimize build contexts:
 
-- **/.dockerignore** - Root level exclusions
-- **/docker/php/.dockerignore** - PHP build exclusions
-- **/frontend/.dockerignore** - Node build exclusions
+- /.dockerignore - Root level exclusions
+- /docker/php/.dockerignore - PHP build exclusions
+- /frontend/.dockerignore - Node build exclusions
 
 This reduces build time by excluding:
 - node_modules
@@ -85,10 +85,10 @@ This reduces build time by excluding:
 
 All services have healthchecks:
 
-- **MySQL**: `mysqladmin ping`
-- **PHP**: `php-fpm -t`
-- **Nginx**: `nc -z localhost 80` (TCP check)
-- **Frontend (prod)**: `nc -z localhost 80` (TCP check)
+- MySQL: `mysqladmin ping`
+- PHP: `php-fpm -t`
+- Nginx: `nc -z localhost 80` (TCP check)
+- Frontend (prod): `nc -z localhost 80` (TCP check)
 
 ## Resource Limits
 
@@ -106,12 +106,12 @@ All services have healthchecks:
 
 ## Security Features
 
-- ✅ No privileged containers
-- ✅ Read-only root filesystems (where possible)
-- ✅ Security headers in nginx
-- ✅ Non-root users (www-data for PHP)
-- ✅ Secrets via environment variables
-- ✅ Resource limits prevent DoS
+- No privileged containers
+- Read-only root filesystems (where possible)
+- Security headers in nginx
+- Non-root users (www-data for PHP)
+- Secrets via environment variables
+- Resource limits prevent DoS
 
 ## Environment Variables
 

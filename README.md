@@ -5,123 +5,123 @@ A comprehensive web application for managing personal or fleet vehicles, built w
 ## Features
 
 ### Vehicle Management
-- **Complete Vehicle Profiles**: Track make, model, year, specifications, and images
-- **Fuel Records**: Log fuel purchases, calculate efficiency (MPG/km/l), and track costs
-- **Service History**: Maintain detailed service records with parts, consumables, and labour
-- **MOT Records**: Track MOT test results, advisories, failures, and expiry dates
-- **Insurance Management**: Manage multiple insurance policies per vehicle
-- **Road Tax**: Monitor road tax status and renewal dates
-- **Parts Inventory**: Track vehicle parts with suppliers, pricing, and warranty information
-- **Consumables**: Manage fluids, filters, and other consumable items with replacement intervals
-- **Todo Lists**: Create vehicle-specific maintenance tasks linked to parts and consumables
-- **Depreciation Tracking**: Multiple depreciation methods (straight-line, declining balance, automotive standard)
-- **Cost Analysis**: Per-vehicle and total fleet cost breakdowns
+- Complete Vehicle Profiles: Track make, model, year, specifications, and images
+- Fuel Records: Log fuel purchases, calculate efficiency (MPG/km/l), and track costs
+- Service History: Maintain detailed service records with parts, consumables, and labour
+- MOT Records: Track MOT test results, advisories, failures, and expiry dates
+- Insurance Management: Manage multiple insurance policies per vehicle
+- Road Tax: Monitor road tax status and renewal dates
+- Parts Inventory: Track vehicle parts with suppliers, pricing, and warranty information
+- Consumables: Manage fluids, filters, and other consumable items with replacement intervals
+- Todo Lists: Create vehicle-specific maintenance tasks linked to parts and consumables
+- Depreciation Tracking: Multiple depreciation methods (straight-line, declining balance, automotive standard)
+- Cost Analysis: Per-vehicle and total fleet cost breakdowns
 
 ### External Integrations
-- **DVLA Lookup**: Auto-populate vehicle details from UK registration numbers
-- **DVSA MOT History**: Import complete MOT history from government records
-- **VIN Decoding**: Decode Vehicle Identification Numbers for specifications
-- **Receipt OCR**: Extract data from fuel receipt images
-- **URL Scraping**: Scrape part information from supplier websites
+- DVLA Lookup: Auto-populate vehicle details from UK registration numbers
+- DVSA MOT History: Import complete MOT history from government records
+- VIN Decoding: Decode Vehicle Identification Numbers for specifications
+- Receipt OCR: Extract data from fuel receipt images
+- URL Scraping: Scrape part information from supplier websites
 
 ### Reporting
-- **Custom Reports**: Generate XLSX and PDF reports from JSON templates
-- **Cost Reports**: Fuel, service, and total cost analysis
-- **Vehicle Overview**: Comprehensive single-vehicle summaries
+- Custom Reports: Generate XLSX and PDF reports from JSON templates
+- Cost Reports: Fuel, service, and total cost analysis
+- Vehicle Overview: Comprehensive single-vehicle summaries
 
 ### User Experience
-- **Modern UI**: Clean, responsive interface built with Material-UI
-- **Multi-language Support**: 21 languages including Arabic, Chinese, Czech, Danish, Dutch, English, Finnish, French, German, Hindi, Italian, Japanese, Korean, Norwegian, Pirate 🏴‍☠️, Polish, Portuguese, Russian, Spanish, Swedish, and Turkish
-- **Dark/Light/System Themes**: User-selectable interface themes with system auto-detection
-- **Currency Support**: Per-user currency preferences with auto-mapping by language
-- **Distance Units**: Support for both miles and kilometres
-- **Volume Units**: Support for both litres and gallons
-- **Mobile Responsive**: Works on desktop, tablet, and mobile devices
-- **Notifications**: Polling-based notifications for MOT, insurance, and tax expiries (refreshes every 5 minutes and on tab focus)
-- **Vehicle Status Tracking**: Track vehicle lifecycle (Live/Sold/Scrapped/Exported) with full status change history and per-page status filter
-- **Demo Mode**: Public demo instance support — destructive actions blocked, watermark shown; activated by build env var or `demo.` hostname prefix
+- Modern UI: Clean, responsive interface built with Material-UI
+- Multi-language Support: 21 languages including Arabic, Chinese, Czech, Danish, Dutch, English, Finnish, French, German, Hindi, Italian, Japanese, Korean, Norwegian, Pirate 🏴‍☠️, Polish, Portuguese, Russian, Spanish, Swedish, and Turkish
+- Dark/Light/System Themes: User-selectable interface themes with system auto-detection
+- Currency Support: Per-user currency preferences with auto-mapping by language
+- Distance Units: Support for both miles and kilometres
+- Volume Units: Support for both litres and gallons
+- Mobile Responsive: Works on desktop, tablet, and mobile devices
+- Notifications: Polling-based notifications for MOT, insurance, and tax expiries (refreshes every 5 minutes and on tab focus)
+- Vehicle Status Tracking: Track vehicle lifecycle (Live/Sold/Scrapped/Exported) with full status change history and per-page status filter
+- Demo Mode: Public demo instance support — destructive actions blocked, watermark shown; activated by build env var or `demo.` hostname prefix
 
 ### Mobile Application (Android)
-- **Native Mobile Experience**: React Native app for Android devices
-- **Standalone Mode**: Full offline operation with local AsyncStorage - no server required
-- **Web Mode**: Connect to any backend instance for full server-backed operation
-- **Current Inventory Scope**: Dedicated Stock Items management is available in both the mobile app and web app; mobile also supports Parts and Consumables workflows
-- **Camera Integration**: Take photos of receipts directly from the app
-- **Gallery Upload**: Select existing photos from your device
-- **Data Sync**: Keeps mobile and web data in sync via the API
-- **Material Design 3**: Modern UI matching the web app's look and feel
-- **20 Languages**: Full internationalisation matching web app (all languages except Pirate)
-- **Preferences**: Theme (light/dark/system), currency, distance units, volume units
-- **Docker Build**: Reproducible APK builds via Docker container
-- **Self-update**: The app checks this repo's GitHub Releases and installs new versions directly. Releases are built by CI from `mobile-vX.Y.Z` tags (see [mobile/README.md](mobile/README.md#updating-the-app-from-github-releases))
+- Native Mobile Experience: React Native app for Android devices
+- Standalone Mode: Full offline operation with local AsyncStorage - no server required
+- Web Mode: Connect to any backend instance for full server-backed operation
+- Current Inventory Scope: Dedicated Stock Items management is available in both the mobile app and web app; mobile also supports Parts and Consumables workflows
+- Camera Integration: Take photos of receipts directly from the app
+- Gallery Upload: Select existing photos from your device
+- Data Sync: Keeps mobile and web data in sync via the API
+- Material Design 3: Modern UI matching the web app's look and feel
+- 20 Languages: Full internationalisation matching web app (all languages except Pirate)
+- Preferences: Theme (light/dark/system), currency, distance units, volume units
+- Docker Build: Reproducible APK builds via Docker container
+- Self-update: The app checks this repo's GitHub Releases and installs new versions directly. Releases are built by CI from `mobile-vX.Y.Z` tags (see [mobile/README.md](mobile/README.md#updating-the-app-from-github-releases))
 
 ### Administration Panel
-- **User Management**: Create, enable/disable, and manage users with role assignment
-- **Role Management**: Assign ROLE_USER and ROLE_ADMIN with multi-select dropdown
-- **Force Password Change**: Require users to reset their password on next login
-- **Feature Flag System**: 49 granular feature flags across 13 categories
-- **Per-User Feature Overrides**: Enable/disable specific features per user (admins get all features)
-- **Vehicle Assignments**: Assign vehicles to users with granular permissions (view, edit, add records, delete)
-- **Bulk Operations**: Toggle all flags per category, reset user flags to defaults
+- User Management: Create, enable/disable, and manage users with role assignment
+- Role Management: Assign ROLE_USER and ROLE_ADMIN with multi-select dropdown
+- Force Password Change: Require users to reset their password on next login
+- Feature Flag System: 49 granular feature flags across 13 categories
+- Per-User Feature Overrides: Enable/disable specific features per user (admins get all features)
+- Vehicle Assignments: Assign vehicles to users with granular permissions (view, edit, add records, delete)
+- Bulk Operations: Toggle all flags per category, reset user flags to defaults
 
 ### Standalone / Offline Mode (Mobile)
-- **Dual Mode**: Mobile app operates in standalone (offline) or web (server-connected) mode
-- **Local Storage API**: Full offline API layer backed by AsyncStorage with CRUD operations
-- **Server Configuration**: Connect to any backend instance via configurable URL
-- **Seamless Switching**: Toggle between modes from the settings screen
+- Dual Mode: Mobile app operates in standalone (offline) or web (server-connected) mode
+- Local Storage API: Full offline API layer backed by AsyncStorage with CRUD operations
+- Server Configuration: Connect to any backend instance via configurable URL
+- Seamless Switching: Toggle between modes from the settings screen
 
 ### Promotional Website
-- **Landing Page**: Static marketing site showcasing platform features
-- **Self-Contained**: Pure HTML/CSS/JS with no build step required
-- **Responsive Design**: Works across all device sizes
+- Landing Page: Static marketing site showcasing platform features
+- Self-Contained: Pure HTML/CSS/JS with no build step required
+- Responsive Design: Works across all device sizes
 
 ### Technical Features
-- **Secure Authentication**: JWT-based authentication with role management
-- **API-First Design**: RESTful API with comprehensive documentation
-- **Docker Development**: Fully containerised development environment
-- **Import/Export**: Full data export/import including attachments. **Full import** updates existing vehicles from an export, with optional wipe-first and file deletion (see [docs](docs/API_REFERENCE.md#post-apivehiclesfull-import))
-- **Automated Testing**: PHPUnit and Jest test suites
-- **Database Migrations**: Version-controlled schema management
-- **Baseline Schema State**: Consolidated baseline migration at `backend/migrations/Version20260512220157.php`
+- Secure Authentication: JWT-based authentication with role management
+- API-First Design: RESTful API with comprehensive documentation
+- Docker Development: Fully containerised development environment
+- Import/Export: Full data export/import including attachments. **Full import** updates existing vehicles from an export, with optional wipe-first and file deletion (see [docs](docs/API_REFERENCE.md#post-apivehiclesfull-import))
+- Automated Testing: PHPUnit and Jest test suites
+- Database Migrations: Version-controlled schema management
+- Baseline Schema State: Consolidated baseline migration at `backend/migrations/Version20260512220157.php`
 
 ## Tech Stack
 
 ### Backend
-- **Framework**: Symfony 6.4
-- **Language**: PHP 8.4+
-- **Database**: MySQL 8.0
-- **ORM**: Doctrine ORM
-- **Caching**: Redis 7
-- **Authentication**: JWT (LexikJWTAuthenticationBundle)
-- **Testing**: PHPUnit 10
+- Framework: Symfony 6.4
+- Language: PHP 8.4+
+- Database: MySQL 8.0
+- ORM: Doctrine ORM
+- Caching: Redis 7
+- Authentication: JWT (LexikJWTAuthenticationBundle)
+- Testing: PHPUnit 10
 
 ### Frontend
-- **Framework**: React 18
-- **UI Library**: Material-UI (MUI) 5
-- **Routing**: React Router 6
-- **HTTP Client**: Axios
-- **Internationalisation**: i18next
-- **Charts**: MUI X Charts
-- **Testing**: Jest, React Testing Library
+- Framework: React 18
+- UI Library: Material-UI (MUI) 5
+- Routing: React Router 6
+- HTTP Client: Axios
+- Internationalisation: i18next
+- Charts: MUI X Charts
+- Testing: Jest, React Testing Library
 
 ### Mobile
-- **Framework**: React Native 0.73
-- **Language**: TypeScript
-- **UI Library**: React Native Paper (Material Design 3)
-- **Navigation**: React Navigation 6
-- **Storage**: AsyncStorage for offline persistence
-- **Camera**: react-native-image-picker
+- Framework: React Native 0.73
+- Language: TypeScript
+- UI Library: React Native Paper (Material Design 3)
+- Navigation: React Navigation 6
+- Storage: AsyncStorage for offline persistence
+- Camera: react-native-image-picker
 
 ### Infrastructure
-- **Containerisation**: Docker and Docker Compose
-- **Web Server**: Nginx
-- **Development Tools**: Makefile with comprehensive commands
+- Containerisation: Docker and Docker Compose
+- Web Server: Nginx
+- Development Tools: Makefile with comprehensive commands
 
 ## Prerequisites
 
-- **Docker and Docker Compose**: For containerised development
-- **Git**: For version control
-- **Make**: For running development commands (recommended)
+- Docker and Docker Compose: For containerised development
+- Git: For version control
+- Make: For running development commands (recommended)
 
 ## Quick Start
 
@@ -165,8 +165,8 @@ make fixtures           # Load sample data
 | MySQL | localhost:3306 | localhost:3306 |
 
 ### 5. Default Credentials
-- **Email**: admin@vehicle.local
-- **Password**: changeme
+- Email: admin@vehicle.local
+- Password: changeme
 
 Change these immediately after first login.
 
@@ -281,7 +281,7 @@ make list-backups      # List available database backups
 Most commands have environment-specific variants:
 
 - **Development** (default): `make start`, `make build`, `make install`
-- **Production**: `make start-prod`, `make build-prod`, `make install-prod`
+- Production: `make start-prod`, `make build-prod`, `make install-prod`
 
 Examples:
 ```bash
@@ -301,8 +301,8 @@ make cache-warmup-prod  # Warm up production cache
 #### Multi-Stage Frontend Build
 
 The frontend supports multiple build stages:
-- **Development**: Hot reload with source maps (port 3000)
-- **Production**: Optimized nginx-served static build (port 80)
+- Development: Hot reload with source maps (port 3000)
+- Production: Optimized nginx-served static build (port 80)
 
 ```bash
 # Development build (default)
@@ -433,55 +433,15 @@ OPENAPI_BASE_URL=https://api.openvehicles.com/v1
 
 ## Project Structure
 
-```
-vehicle-management-system/
-├── backend/                 # Symfony API application
-│   ├── src/
-│   │   ├── Controller/      # API controllers
-│   │   │   └── Trait/       # Reusable controller traits
-│   │   ├── Entity/          # Doctrine entities
-│   │   └── Service/         # Business logic services
-│   │       └── Trait/       # Reusable service traits
-│   ├── config/              # Symfony configuration
-│   ├── migrations/          # Database migrations
-│   └── tests/               # PHPUnit tests
-├── frontend/                # React application
-│   ├── src/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── contexts/        # React context providers
-│   │   ├── hooks/           # Custom React hooks
-│   │   ├── pages/           # Page components
-│   │   ├── reports/         # Report templates (JSON)
-│   │   └── utils/           # Utility functions
-│   └── public/
-│       └── locales/         # Translation files
-├── mobile/                  # React Native mobile app
-│   ├── src/
-│   │   ├── components/      # Reusable components
-│   │   ├── contexts/        # Auth, Sync, Preferences
-│   │   ├── navigation/      # React Navigation setup
-│   │   ├── screens/         # Screen components
-│   │   ├── theme/           # Material Design 3 themes
-│   │   └── utils/           # Utility functions
-│   └── README.md            # Mobile app documentation
-├── web/                     # Promotional website
-│   ├── index.html           # Landing page
-│   ├── css/                 # Stylesheets
-│   └── js/                  # Scripts
-├── docker/                  # Docker configurations
-│   ├── nginx/               # Web server config
-│   ├── php/                 # PHP-FPM config
-│   └── node/                # Node.js config
-├── docs/                    # Documentation
-│   ├── FRONTEND_LIBRARIES.md
-│   ├── BACKEND_LIBRARIES.md
-│   └── API_REFERENCE.md
-├── uploads/                 # User file uploads
-├── docker-compose.yml       # Docker services
-├── docker-compose.mobile.yml # Mobile APK build config
-├── Makefile                 # Development commands
-└── README.md
-```
+- `backend/`: Symfony API (`src/Controller`, `src/Entity`, `src/Service`, `config`, `migrations`, `tests` for PHPUnit).
+- `frontend/`: React application (`src/components`, `contexts`, `hooks`, `pages`, `reports` for JSON report templates, `utils`; translations in `public/locales`).
+- `mobile/`: React Native app (see its README). Source in `src/` with components, contexts (auth, sync, preferences), navigation, screens, Material Design 3 themes and utilities.
+- `web/`: promotional website (`index.html`, `css/`, `js/`).
+- `docker/`: nginx, PHP-FPM and Node.js configuration.
+- `docs/`: `FRONTEND_LIBRARIES.md`, `BACKEND_LIBRARIES.md` and `API_REFERENCE.md`.
+- `uploads/`: user file uploads.
+- `docker-compose.yml`: Docker services. `docker-compose.mobile.yml`: mobile APK build.
+- `Makefile`: development commands.
 
 ## Testing
 
@@ -545,9 +505,9 @@ make build-prod
 ```
 
 This builds:
-- **Frontend**: Multi-stage build → nginx-served static files (optimized, minified)
-- **Backend**: PHP-FPM with production dependencies (--no-dev --optimize-autoloader)
-- **Nginx**: Custom image with healthcheck support
+- Frontend: Multi-stage build → nginx-served static files (optimized, minified)
+- Backend: PHP-FPM with production dependencies (--no-dev --optimize-autoloader)
+- Nginx: Custom image with healthcheck support
 
 3. **Deploy**
 ```bash
@@ -660,7 +620,7 @@ php bin/console doctrine:migrations:migrate --no-interaction
 php bin/console cache:warmup --env=prod
 ```
 
-## 📊 Docker Compose Architecture
+## Docker Compose Architecture
 
 The project uses Docker Compose v3.9 with multi-stage builds and environment-specific configurations:
 
@@ -670,10 +630,10 @@ The project uses Docker Compose v3.9 with multi-stage builds and environment-spe
 - `docker-compose.prod.yml` - Production overrides (manual with `-f` flag)
 
 **Services:**
-- **mysql**: MySQL 8.0 with healthcheck
-- **php**: PHP 8.4-FPM with Xdebug (dev only)
-- **nginx**: Nginx Alpine with custom config and healthcheck
-- **frontend**: Node 22 (dev) or Nginx (prod)
+- mysql: MySQL 8.0 with healthcheck
+- php: PHP 8.4-FPM with Xdebug (dev only)
+- nginx: Nginx Alpine with custom config and healthcheck
+- frontend: Node 22 (dev) or Nginx (prod)
 
 **Networks:**
 - `vehicle_network`: Bridge network for service communication
@@ -713,7 +673,7 @@ This reduces build time by excluding node_modules, vendor, tests, docs, and IDE 
 - Update documentation for API changes
 - Use the common hooks and traits documented in `docs/`
 
-## 📄 API Documentation
+## API Documentation
 
 The API follows RESTful conventions with JSON responses. Full documentation is available in [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
 
@@ -793,7 +753,7 @@ The admin panel is accessible to users with `ROLE_ADMIN` and provides:
 - Permission levels: View, Edit, Add Records, Delete
 - Managed per-user from the admin user details page
 
-## 🔒 Security
+## Security
 
 - JWT tokens with configurable expiration
 - Password hashing with Symfony's security component

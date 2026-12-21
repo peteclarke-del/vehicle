@@ -5,14 +5,14 @@ Full export operations were timing out with `NetworkError when attempting to fet
 
 1. **Entire export buffered in memory** before response sent to client
 2. **Global state data** included by default, adding 30-50% to payload size
-3. **No streaming response** - client waits for complete ZIP before receiving anything
-4. **Large attachment copying** - all files copied to temp directory before ZIP creation
+3. No streaming response - client waits for complete ZIP before receiving anything
+4. Large attachment copying - all files copied to temp directory before ZIP creation
 
 ## Solution Implemented
 
 ### 1. Global State Made Optional (Default: DISABLED)
-- **Impact**: ~30-50% reduction in export payload for typical datasets
-- **Usage**: 
+- Impact: ~30-50% reduction in export payload for typical datasets
+- Usage: 
   - `GET /api/vehicles/export-zip` — Default: vehicles + stock (fast)
   - `GET /api/vehicles/export-zip?includeGlobalState=true` — With reference data (slower, comprehensive)
   
@@ -120,19 +120,19 @@ Export ZIP completed
 - Start sending response headers immediately
 - Stream JSON generation directly to ZIP without buffering
 - Send ZIP chunks to client as created
-- **Benefit**: Client sees progress, can timeout per-chunk not per-entire-request
+- Benefit: Client sees progress, can timeout per-chunk not per-entire-request
 
 ### Phase 3: Export Filtering
 - `?dateRange=2024-01-01_2024-12-31` — Export only recent vehicles
 - `?make=Toyota` — Export specific brand only
 - `?includeAttachments=false` — Minimal export without files
-- **Benefit**: Reduces payload for typical backup use case
+- Benefit: Reduces payload for typical backup use case
 
 ### Phase 4: Async/Background Export
 - Queue export job
 - Return job status URL
 - Client polls for completion
-- **Benefit**: Works around all timeout issues, allows large exports
+- Benefit: Works around all timeout issues, allows large exports
 
 ## Configuration Reference
 
@@ -161,9 +161,9 @@ $maxExecutionTime = 0             # 0 = use PHP ini setting (300s)
 ## Summary
 
 The export timeout issue should now be **resolved** by:
-1. ✅ Reducing default payload by ~40% (global state optional)
-2. ✅ Adding logging for troubleshooting
-3. ✅ Documenting export options in manifest
+1. Reducing default payload by ~40% (global state optional)
+2. Adding logging for troubleshooting
+3. Documenting export options in manifest
 4. ⚠️ Server already configured for 5-minute timeout (sufficient)
 
 **Recommended next step**: Test with your actual dataset and monitor logs. If timeout still occurs, review "If Issues Persist" section above.

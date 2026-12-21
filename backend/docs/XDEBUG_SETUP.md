@@ -6,20 +6,20 @@ Xdebug is now configured to work with Firefox and VS Code for debugging PHP code
 ## Configuration Details
 
 ### Xdebug Settings
-- **Mode**: `debug,develop,coverage`
-- **Port**: `9003` (Xdebug 3 default)
-- **IDE Key**: `PHPSTORM` (compatible with all IDEs)
-- **Client Host**: `host.docker.internal` (Docker → Host)
+- Mode: `debug,develop,coverage`
+- Port: `9003` (Xdebug 3 default)
+- IDE Key: `PHPSTORM` (compatible with all IDEs)
+- Client Host: `host.docker.internal` (Docker → Host)
 
 ### Path Mappings
-- **Container**: `/var/www/html`
-- **Local**: `${workspaceFolder}/backend`
+- Container: `/var/www/html`
+- Local: `${workspaceFolder}/backend`
 
 ## Firefox Setup
 
 ### 1. Install Xdebug Helper Extension
 Install the Firefox extension:
-- **Xdebug Helper**: https://addons.mozilla.org/en-US/firefox/addon/xdebug-helper-for-firefox/
+- Xdebug Helper: https://addons.mozilla.org/en-US/firefox/addon/xdebug-helper-for-firefox/
 
 ### 2. Configure Extension
 1. Click the Xdebug Helper icon in Firefox toolbar

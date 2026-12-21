@@ -4,16 +4,16 @@ A React Native mobile application for Android that provides vehicle management o
 
 ## Features
 
-- **Vehicle Management**: View, add, edit, and delete vehicles
-- **Fuel Records**: Track fuel purchases with mileage, cost, and MPG calculations
-- **Service Records**: Log maintenance and service history
-- **Parts Inventory**: Manage spare parts and components
-- **Stock Items**: Browse and edit shared stock buckets for parts and consumables
-- **Current Inventory Scope**: Mobile now includes a dedicated Stock Items screen alongside Parts and Consumables workflows
-- **Camera Integration**: Take photos of receipts and documents directly from the app
-- **Gallery Upload**: Upload existing photos from your device
-- **Offline Support**: Continue working offline with automatic sync when back online
-- **Theme Support**: Light and dark mode that matches the web app
+- Vehicle Management: View, add, edit, and delete vehicles
+- Fuel Records: Track fuel purchases with mileage, cost, and MPG calculations
+- Service Records: Log maintenance and service history
+- Parts Inventory: Manage spare parts and components
+- Stock Items: Browse and edit shared stock buckets for parts and consumables
+- Current Inventory Scope: Mobile now includes a dedicated Stock Items screen alongside Parts and Consumables workflows
+- Camera Integration: Take photos of receipts and documents directly from the app
+- Gallery Upload: Upload existing photos from your device
+- Offline Support: Continue working offline with automatic sync when back online
+- Theme Support: Light and dark mode that matches the web app
 
 ## Prerequisites
 
@@ -69,55 +69,24 @@ npm run android
 
 ## Project Structure
 
-```
-mobile/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   └── VehicleSelector.tsx
-│   ├── contexts/            # React Context providers
-│   │   ├── AuthContext.tsx
-│   │   ├── SyncContext.tsx
-│   │   └── UserPreferencesContext.tsx
-│   ├── navigation/          # React Navigation configuration
-│   │   ├── AuthNavigator.tsx
-│   │   ├── MainNavigator.tsx
-│   │   └── RootNavigator.tsx
-│   ├── screens/             # Screen components
-│   │   ├── auth/
-│   │   │   ├── LoginScreen.tsx
-│   │   │   └── RegisterScreen.tsx
-│   │   ├── AttachmentViewerScreen.tsx
-│   │   ├── CameraScreen.tsx
-│   │   ├── DashboardScreen.tsx
-│   │   ├── FuelRecordFormScreen.tsx
-│   │   ├── FuelRecordsScreen.tsx
-│   │   ├── PartFormScreen.tsx
-│   │   ├── PartsScreen.tsx
-│   │   ├── ServiceRecordFormScreen.tsx
-│   │   ├── ServiceRecordsScreen.tsx
-│   │   ├── SettingsScreen.tsx
-│   │   ├── VehicleDetailScreen.tsx
-│   │   ├── VehicleFormScreen.tsx
-│   │   └── VehiclesScreen.tsx
-│   ├── theme/               # Theme configuration
-│   │   └── index.ts
-│   └── utils/               # Utility functions
-│       └── formatters.ts
-├── App.tsx                  # Main app component
-├── app.json                 # App configuration
-├── package.json             # Dependencies
-└── tsconfig.json            # TypeScript configuration
-```
+- `src/components/`: reusable UI components (`VehicleSelector.tsx`).
+- `src/contexts/`: React Context providers (`AuthContext.tsx`, `SyncContext.tsx`, `UserPreferencesContext.tsx`).
+- `src/navigation/`: React Navigation configuration (`AuthNavigator.tsx`, `MainNavigator.tsx`, `RootNavigator.tsx`).
+- `src/screens/`: one screen component per view: login and register (`auth/`), dashboard, vehicles, service records, fuel records, parts, camera, attachment viewer and settings.
+- `src/theme/`: theme configuration.
+- `src/utils/`: utility functions (`formatters.ts`).
+- `App.tsx`: main app component.
+- `app.json`: app configuration. `package.json`: dependencies. `tsconfig.json`: TypeScript configuration.
 
 ## Key Libraries
 
-- **React Native 0.73**: Core framework
-- **React Native Paper**: Material Design 3 component library
-- **React Navigation**: Navigation with stack and bottom tabs
-- **Axios**: HTTP client for API communication
-- **AsyncStorage**: Local data persistence
-- **NetInfo**: Network connectivity monitoring
-- **React Native Image Picker**: Camera and gallery access
+- React Native 0.73: Core framework
+- React Native Paper: Material Design 3 component library
+- React Navigation: Navigation with stack and bottom tabs
+- Axios: HTTP client for API communication
+- AsyncStorage: Local data persistence
+- NetInfo: Network connectivity monitoring
+- React Native Image Picker: Camera and gallery access
 
 ## API Communication
 
@@ -196,8 +165,8 @@ The app updates itself from this repository's GitHub Releases. No Play Store is 
 
 On launch and whenever the app returns to the foreground, it asks the server (`GET /api/app-compatibility`, no login needed) which app versions it expects:
 
-- **Older than `MOBILE_LATEST_APP_VERSION`:** the app asks the user to update. This is shown even if they chose *Later* for that release, and still explains the situation when the download isn't available. The app keeps working.
-- **Older than `MOBILE_MIN_APP_VERSION`:** the *Update required* screen blocks the app until it is updated.
+- Older than `MOBILE_LATEST_APP_VERSION`: the app asks the user to update. This is shown even if they chose *Later* for that release, and still explains the situation when the download isn't available. The app keeps working.
+- Older than `MOBILE_MIN_APP_VERSION`: the *Update required* screen blocks the app until it is updated.
 
 Both are set in the server's `backend/.env` (defaults: latest `1.1.0`, minimum `1.0.0`). After publishing a release, raise `MOBILE_LATEST_APP_VERSION` to it so existing installs are prompted. Raise `MOBILE_MIN_APP_VERSION` only when the server no longer works with older apps.
 

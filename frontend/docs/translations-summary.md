@@ -4,40 +4,30 @@
 The vehicle management application uses i18next for internationalization, supporting 21 languages with a centralized common translation section.
 
 ## Supported Languages (21)
-1. **en** - English (Master/Source of Truth)
-2. **es** - Spanish (Español)
-3. **fr** - French (Français)
-4. **de** - German (Deutsch)
-5. **it** - Italian (Italiano)
-6. **pt** - Portuguese (Português)
-7. **nl** - Dutch (Nederlands)
-8. **pl** - Polish (Polski)
-9. **ru** - Russian (Русский)
-10. **zh** - Chinese (中文)
-11. **ja** - Japanese (日本語)
-12. **ko** - Korean (한국어)
-13. **fi** - Finnish (Suomi)
-14. **sv** - Swedish (Svenska)
-15. **no** - Norwegian (Norsk)
-16. **da** - Danish (Dansk)
-17. **cs** - Czech (Čeština)
-18. **tr** - Turkish (Türkçe)
-19. **ar** - Arabic (العربية)
-20. **hi** - Hindi (हिन्दी)
-21. **pir** - Pirate (Pirate Speak)
+1. en - English (Master/Source of Truth)
+2. es - Spanish (Español)
+3. fr - French (Français)
+4. de - German (Deutsch)
+5. it - Italian (Italiano)
+6. pt - Portuguese (Português)
+7. nl - Dutch (Nederlands)
+8. pl - Polish (Polski)
+9. ru - Russian (Русский)
+10. zh - Chinese (中文)
+11. ja - Japanese (日本語)
+12. ko - Korean (한국어)
+13. fi - Finnish (Suomi)
+14. sv - Swedish (Svenska)
+15. no - Norwegian (Norsk)
+16. da - Danish (Dansk)
+17. cs - Czech (Čeština)
+18. tr - Turkish (Türkçe)
+19. ar - Arabic (العربية)
+20. hi - Hindi (हिन्दी)
+21. pir - Pirate (Pirate Speak)
 
 ## File Structure
-```
-frontend/public/locales/
-├── manifest.json              # Lists all available languages
-├── en/
-│   └── translation.json       # Master English translations (775 lines, 47 sections)
-├── es/
-│   └── translation.json       # Spanish translations
-├── fr/
-│   └── translation.json       # French translations
-... (and 18 more language directories)
-```
+Translations live in `frontend/public/locales/`. `manifest.json` lists the available languages. Each language has its own directory (`en/`, `es/`, `fr/` and 18 more) holding a `translation.json`. `en/translation.json` is the master (775 lines, 47 sections).
 
 ## Translation Sections (47 total)
 1. **common** (68 keys) - Shared translations used across multiple components
@@ -48,10 +38,10 @@ frontend/public/locales/
    - Parts: manufacturer, supplier, brand, partNumber, warranty, category
    - UI: loading, download, registrationNumber
 
-2. **Vehicle-related sections**:
+2. Vehicle-related sections:
    - vehicle, vehicleDialog, vehicles, vehicleDetails, vehicleSpecifications, vehicleCard, vehicleImages
    
-3. **Maintenance sections**:
+3. Maintenance sections:
    - fuel, fuelRecords, fuelDialog
    - parts, partCategories
    - consumables
@@ -59,16 +49,16 @@ frontend/public/locales/
    - mot, motRecords
    - roadTax
    
-4. **Insurance sections**:
+4. Insurance sections:
    - insurance
    
-5. **UI sections**:
+5. UI sections:
    - nav, dashboard, reports, auth, preferences, app, session
    - attachments, attachment
    - notifications, errors
    - importExport, todo
    
-6. **Specialized sections**:
+6. Specialized sections:
    - vinDecoder, scraper, dvla
    - securityFeatures, securityFeatureOptions
    - stats, depreciation
@@ -130,11 +120,11 @@ The `generate_translations.py` script:
 - Maintains consistent structure across all language files
 
 ### Current Status
-- **Master File**: `en/translation.json` (775 lines, fully consolidated)
-- **Language Files**: 21 translation.json files (772-775 lines each)
-- **Total Translation Keys**: ~575 unique keys across 47 sections
-- **Common Section**: 68 shared translations
-- **Translation Coverage**: 
+- Master File: `en/translation.json` (775 lines, fully consolidated)
+- Language Files: 21 translation.json files (772-775 lines each)
+- Total Translation Keys: ~575 unique keys across 47 sections
+- Common Section: 68 shared translations
+- Translation Coverage: 
   - Spanish (es): ~60% professionally translated
   - Pirate (pir): ~40% custom translations
   - Other languages: English fallback (professional translation recommended)
@@ -166,21 +156,21 @@ All components now use the consolidated common section:
 - Utility components: VinDecoder, AttachmentUpload
 
 ## Best Practices
-1. **Always use namespaced keys**: `t('common.edit')` not `t('edit')`
-2. **Use common section for shared terms**: Reduces duplication and ensures consistency
-3. **Context-specific translations in dedicated sections**: e.g., `vehicle.addVehicle` vs generic `common.add`
-4. **Variable interpolation**: Use `{{variableName}}` for dynamic content
-5. **Validate JSON**: Always check JSON syntax after manual edits
-6. **English as source of truth**: Never modify other language files directly without updating English first
+1. Always use namespaced keys: `t('common.edit')` not `t('edit')`
+2. Use common section for shared terms: Reduces duplication and ensures consistency
+3. Context-specific translations in dedicated sections: e.g., `vehicle.addVehicle` vs generic `common.add`
+4. Variable interpolation: Use `{{variableName}}` for dynamic content
+5. Validate JSON: Always check JSON syntax after manual edits
+6. English as source of truth: Never modify other language files directly without updating English first
 
 ## Technical Details
-- **Framework**: i18next v23.8.2
-- **React Integration**: react-i18next v14.0.5
-- **Backend Loading**: i18next-http-backend v2.4.3
-- **Detection**: i18next-browser-languagedetector v7.2.0
-- **Format**: JSON with nested namespaces
-- **Encoding**: UTF-8 (required for international characters)
-- **Fallback Strategy**: Language-only (strips region codes)
+- Framework: i18next v23.8.2
+- React Integration: react-i18next v14.0.5
+- Backend Loading: i18next-http-backend v2.4.3
+- Detection: i18next-browser-languagedetector v7.2.0
+- Format: JSON with nested namespaces
+- Encoding: UTF-8 (required for international characters)
+- Fallback Strategy: Language-only (strips region codes)
 
 ## Future Enhancements
 1. Professional translation services for all 20 non-English languages
