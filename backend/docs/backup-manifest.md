@@ -1,4 +1,4 @@
-# Backup Manifest and Export Coverage Plan
+# Backup manifest and export coverage
 
 ## Scope
 This document defines full backup coverage for entities in `backend/src/Entity` and the expected portability behavior during import.
@@ -43,7 +43,7 @@ Status definitions:
 
 ## Backup File Layout
 
-ZIP exports now include:
+ZIP exports include:
 - `backup.json`: canonical full payload (`vehicles`, `stockItems`, `globalState`, `manifest`).
 - `vehicles.json`: compatibility payload for legacy importers.
 - `stock.json`: optional stock items file.
@@ -58,4 +58,4 @@ ZIP exports now include:
 2. Import accepts legacy `vehicles.json` archives.
 3. If `stock.json` and/or `global.json` exist, they are merged into the import payload.
 4. `globalState` is imported first to ensure reference data exists before vehicle hydration.
-5. Vehicle and stock data import proceeds as before, including media restoration.
+5. Vehicle and stock data import proceeds as for any import, including media restoration.
